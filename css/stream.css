@@ -1,0 +1,622 @@
+:root {
+  --pink: #e8268a;
+  --blue: #1d4ed8;
+  --blue-dark: #1536a8;
+  --bg: #0b0b0f;
+  --card: #15151c;
+  --text: #fff;
+  --muted: #9a9aa8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(
+      circle at 15% 0%,
+      rgba(232, 38, 138, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 90% 30%,
+      rgba(29, 78, 216, 0.18),
+      transparent 40%
+    ),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  padding-bottom: 7rem;
+  min-height: 100vh;
+}
+
+/* ---------- hero ---------- */
+.stream-hero {
+  position: relative;
+  padding: 5rem 7% 3rem;
+  overflow: hidden;
+  /* background: linear-gradient(160deg, #3a0f5e, #0b0b0f 80%); */
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(50px) saturate(1.4);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+}
+
+.hero-bg.show {
+  opacity: 0.45;
+}
+
+.stream-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(90, 24, 140, 0.75), transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.back-link {
+  position: absolute;
+  top: 1.6rem;
+  left: 7%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.3rem 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.back-link svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.back-link:hover {
+  background: rgba(232, 38, 138, 0.18);
+  border-color: var(--pink);
+  box-shadow: 0 0 18px rgba(232, 38, 138, 0.35);
+}
+
+.back-link:hover svg {
+  transform: translateX(-4px);
+}
+
+.back-link:active {
+  transform: scale(0.96);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.avatar {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, var(--pink), var(--blue)) border-box;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.avatar.playing {
+  box-shadow: 0 0 35px rgba(232, 38, 138, 0.7);
+  animation: spin 18s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-text small {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.3rem 0;
+}
+
+.hero-text h1 span {
+  background: linear-gradient(90deg, var(--pink), #7b61ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- controls ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem 7%;
+}
+
+.btn-play {
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn-play:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(232, 38, 138, 0.6);
+}
+
+.btn-play svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+.btn-shuffle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+
+.btn-shuffle svg {
+  width: 26px;
+  height: 26px;
+}
+
+.btn-shuffle:hover {
+  color: var(--text);
+}
+
+.btn-shuffle.active {
+  color: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 14px rgba(232, 38, 138, 0.4);
+}
+
+.mode-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- track list ---------- */
+.tracks {
+  padding: 0 7%;
+}
+
+.tracks h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* ListCard: box horizontal sudut membulat + glow saat hover */
+.track-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 56px 1fr 1fr 4rem 3rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.track-card:hover {
+  border-color: var(--pink);
+  box-shadow:
+    0 0 18px rgba(232, 38, 138, 0.45),
+    0 0 40px rgba(29, 78, 216, 0.25);
+  transform: translateY(-2px);
+}
+
+.track-card.current {
+  border-color: var(--pink);
+  background: linear-gradient(90deg, #2a1030, var(--card));
+}
+
+.track-card.current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--pink);
+  box-shadow: 0 0 12px var(--pink);
+}
+
+.track-card.current .track-title {
+  color: var(--pink);
+}
+
+.track-no {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.track-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+.track-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.track-artist {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.track-album {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.track-time {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* tombol play muncul saat hover, di sudut kanan */
+.track-play {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: 0.25s;
+}
+
+.track-play svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.track-card:hover .track-play,
+.track-card.current .track-play,
+.track-play:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- player bar ---------- */
+.player-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1.4fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 7%;
+  background: rgba(15, 15, 22, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: 10;
+}
+
+.player-bar.show {
+  transform: translateY(0);
+}
+
+.pb-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.pb-info img {
+  width: 46px;
+  height: 46px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.pb-info strong,
+.pb-info small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-info small {
+  color: var(--muted);
+}
+
+.pb-controls button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+
+.pb-controls button:hover {
+  color: var(--pink);
+}
+
+.pb-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pb-progress input {
+  flex: 1;
+  accent-color: var(--pink);
+}
+
+/* ---------- pause button + fullscreen ---------- */
+.pb-controls {
+  display: flex;
+  align-items: center;
+}
+
+.pb-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50% !important;
+  background: var(--pink) !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  transition: transform 0.2s;
+}
+
+.pb-toggle:hover {
+  transform: scale(1.1);
+  color: #fff !important;
+}
+
+.pb-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.pb-toggle.big {
+  width: 64px;
+  height: 64px;
+}
+
+.pb-toggle.big svg {
+  width: 32px;
+  height: 32px;
+}
+
+.btn-fs {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.btn-fs:hover {
+  color: var(--pink);
+}
+
+.fs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  background: var(--bg);
+  text-align: center;
+}
+
+.fs-overlay.open {
+  display: flex;
+}
+
+.fs-bg {
+  position: absolute;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(70px) brightness(0.5);
+  z-index: 0;
+  transition: background-image 0.5s;
+}
+
+.fs-overlay > *:not(.fs-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.fs-poster {
+  width: min(70vw, 52vh);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.2rem;
+  box-shadow:
+    0 0 60px rgba(232, 38, 138, 0.5),
+    0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.fs-overlay h2 {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+.fs-overlay p {
+  color: var(--muted);
+}
+
+.fs-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(90vw, 560px);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.fs-progress input {
+  flex: 1;
+  accent-color: var(--pink);
+}
+
+.fs-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.fs-controls button:not(.pb-toggle) {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.fs-controls button:not(.pb-toggle):hover {
+  color: var(--pink);
+}
+
+.fs-close {
+  position: absolute !important;
+  top: 1.2rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 2.4rem;
+  cursor: pointer;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+
+  .track-card {
+    grid-template-columns: 1.5rem 48px 1fr 3.5rem 2.6rem;
+  }
+
+  .track-album {
+    display: none;
+  }
+
+  .track-play {
+    opacity: 1;
+    transform: scale(1);
+    width: 34px;
+    height: 34px;
+  }
+
+  .player-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pb-progress {
+    grid-column: 1 / -1;
+  }
+}
